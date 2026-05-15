@@ -43,7 +43,7 @@ export function LoginForm({ next, initialError }: { next?: string; initialError?
       )}
 
       <GradientButton variant="aurora" className="w-full" disabled={pending} size="lg">
-        {pending ? '...' : t('submit')}
+        {pending ? t('submitting') : t('submit')}
       </GradientButton>
     </form>
   );

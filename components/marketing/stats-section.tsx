@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { useTranslations } from 'next-intl';
 import { Users, GraduationCap, Activity, Headphones, type LucideIcon } from 'lucide-react';
 import { AnimatedCounter } from '@/components/ui/animated-counter';
 import type { SiteStat } from '@/lib/dal/site-cms';
@@ -20,6 +21,7 @@ const ACCENT: Record<number, { ring: string; bar: string; chip: string; text: st
 };
 
 export function StatsSection({ stats }: { stats: SiteStat[] }) {
+  const t = useTranslations('marketing.stats');
   if (stats.length === 0) return null;
 
   return (
@@ -28,12 +30,12 @@ export function StatsSection({ stats }: { stats: SiteStat[] }) {
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-100 text-cyan-700 text-xs font-medium border border-cyan-200">
-            <Activity className="w-3.5 h-3.5" /> أرقام حقيقية
+            <Activity className="w-3.5 h-3.5" /> {t('badge')}
           </span>
           <h2 className="mt-4 text-3xl sm:text-4xl font-bold text-primary-900">
-            ثقة <span className="text-gradient-cool">المئات من المدرسين</span>
+            {t('title')} <span className="text-gradient-cool">{t('title_highlight')}</span>
           </h2>
-          <p className="mt-3 text-primary-700/80">منصة نمت معاً، مع كل مدرس وطالب جديد.</p>
+          <p className="mt-3 text-primary-700/80">{t('subtitle')}</p>
         </div>
 
         {/* Stat cards */}
@@ -67,7 +69,7 @@ export function StatsSection({ stats }: { stats: SiteStat[] }) {
                   {s.source !== 'manual' && (
                     <span className={`text-[10px] font-semibold px-2 py-1 rounded-full ${a.chip} flex items-center gap-1`}>
                       <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
-                      LIVE
+                      {t('live')}
                     </span>
                   )}
                 </div>
@@ -92,10 +94,10 @@ export function StatsSection({ stats }: { stats: SiteStat[] }) {
                     />
                   </div>
                   <div className={`mt-2 text-[10px] ${a.text} font-semibold`}>
-                    {s.source === 'live_teachers' && '↑ في تزايد مستمر'}
-                    {s.source === 'live_students' && '↑ نمو شهري ٢٠٪'}
-                    {s.source === 'live_uptime'   && 'موثوق ٢٤/٧'}
-                    {s.source === 'manual'        && 'استجابة فورية'}
+                    {s.source === 'live_teachers' && t('growth_teachers')}
+                    {s.source === 'live_students' && t('growth_students')}
+                    {s.source === 'live_uptime'   && t('uptime')}
+                    {s.source === 'manual'        && t('support_response')}
                   </div>
                 </div>
               </motion.div>
@@ -118,7 +120,7 @@ export function StatsSection({ stats }: { stats: SiteStat[] }) {
               ))}
             </div>
             <span className="text-sm text-primary-800">
-              انضم لأكثر من <strong className="text-violet-700">500 مدرس</strong> في مصر
+              {t('trust_prefix')} <strong className="text-violet-700">{t('trust_count')}</strong> {t('trust_suffix')}
             </span>
           </div>
         </motion.div>

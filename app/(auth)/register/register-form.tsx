@@ -19,7 +19,7 @@ export function RegisterForm() {
       <Field name="email" type="email" label={t('email')} icon={Mail} required autoComplete="email" />
       <div>
         <Field name="password" type="password" label={t('password')} icon={Lock} required minLength={8} autoComplete="new-password" />
-        <p className="mt-1.5 text-xs text-primary-500">٨ أحرف على الأقل، يُفضّل خلط أحرف وأرقام.</p>
+        <p className="mt-1.5 text-xs text-primary-500">{t('password_hint')}</p>
       </div>
 
       {state.error && (
@@ -29,11 +29,14 @@ export function RegisterForm() {
       )}
 
       <GradientButton variant="aurora" className="w-full" disabled={pending} size="lg">
-        {pending ? '...' : t('submit')}
+        {pending ? t('submitting') : t('submit')}
       </GradientButton>
 
       <p className="text-xs text-primary-500 text-center">
-        بإنشائك للحساب فأنت توافق على <a href="/terms" className="text-violet-600 hover:underline">شروط الاستخدام</a> و<a href="/privacy" className="text-violet-600 hover:underline">سياسة الخصوصية</a>.
+        {t.rich('terms_agree', {
+          terms: (chunks) => <a href="/terms" className="text-violet-600 hover:underline">{chunks}</a>,
+          privacy: (chunks) => <a href="/privacy" className="text-violet-600 hover:underline">{chunks}</a>,
+        })}
       </p>
     </form>
   );

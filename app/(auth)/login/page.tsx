@@ -3,7 +3,10 @@ import { getTranslations } from 'next-intl/server';
 import { LoginForm } from './login-form';
 import { GoogleButton } from '../google-button';
 
-export const metadata = { title: 'تسجيل الدخول' };
+export async function generateMetadata() {
+  const t = await getTranslations('auth.login');
+  return { title: t('title') };
+}
 
 export default async function LoginPage({
   searchParams,
@@ -14,13 +17,13 @@ export default async function LoginPage({
   return (
     <div className="animate-fade-in-up">
       <h1 className="text-3xl font-bold text-primary-900">{t('title')}</h1>
-      <p className="mt-2 text-primary-700/80 text-sm">أهلاً بعودتك. سجّل الدخول للمتابعة.</p>
+      <p className="mt-2 text-primary-700/80 text-sm">{t('subtitle')}</p>
 
       <div className="mt-7">
         <GoogleButton label={t('with_google')} />
         <div className="my-6 flex items-center gap-3 text-xs text-primary-400">
           <div className="flex-1 h-px bg-primary-100" />
-          <span>أو بالبريد</span>
+          <span>{t('or')}</span>
           <div className="flex-1 h-px bg-primary-100" />
         </div>
 

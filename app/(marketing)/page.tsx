@@ -1,4 +1,5 @@
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { GradientButton } from '@/components/ui/gradient-button';
 import { Reveal } from '@/components/ui/reveal';
 import { GridPattern, Blobs } from '@/components/ui/bg-pattern';
@@ -15,7 +16,10 @@ import {
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const [slides, stats, primary, secondary, testimonials, faqs] = await Promise.all([
+  const [locale, tFaq, tCta, slides, stats, primary, secondary, testimonials, faqs] = await Promise.all([
+    getLocale(),
+    getTranslations('marketing.faq'),
+    getTranslations('marketing.cta_footer'),
     getHeroSlides(),
     getStats(),
     getFeatures({ primary: true }),
@@ -23,6 +27,8 @@ export default async function HomePage() {
     getTestimonials(),
     getFaqs(),
   ]);
+
+  const ArrowForward = locale === 'ar' ? ArrowLeft : ArrowRight;
 
   return (
     <>
@@ -54,8 +60,8 @@ export default async function HomePage() {
       <section id="faq" className="py-24">
         <div className="mx-auto max-w-3xl px-6">
           <Reveal className="text-center mb-12">
-            <span className="text-xs font-semibold text-violet-600 tracking-wider uppercase">الأسئلة الشائعة</span>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-primary-900">إجابات لأهم استفساراتك</h2>
+            <span className="text-xs font-semibold text-violet-600 tracking-wider uppercase">{tFaq('eyebrow')}</span>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-primary-900">{tFaq('title')}</h2>
           </Reveal>
 
           <div className="space-y-3">
@@ -84,14 +90,14 @@ export default async function HomePage() {
               <span className="blob bg-violet-300/40 w-72 h-72 bottom-0 -end-20" />
 
               <div className="relative">
-                <h2 className="text-3xl sm:text-5xl font-bold text-white">جاهز تنقل أعمالك أونلاين؟</h2>
-                <p className="mt-4 text-white/80 max-w-lg mx-auto">انضم لمئات المدرسين الذين نقلوا أعمالهم للأونلاين بأناقة واحترافية.</p>
+                <h2 className="text-3xl sm:text-5xl font-bold text-white">{tCta('title')}</h2>
+                <p className="mt-4 text-white/80 max-w-lg mx-auto">{tCta('subtitle')}</p>
                 <div className="mt-8 flex items-center justify-center gap-3 flex-wrap">
                   <GradientButton href="/register" variant="glass" size="lg">
-                    ابدأ مجاناً
-                    <ArrowLeft className="w-4 h-4" />
+                    {tCta('primary')}
+                    <ArrowForward className="w-4 h-4" />
                   </GradientButton>
-                  <a href="#features" className="text-white/80 text-sm hover:text-white px-4 py-2">استكشف المزايا</a>
+                  <a href="#features" className="text-white/80 text-sm hover:text-white px-4 py-2">{tCta('explore')}</a>
                 </div>
               </div>
             </div>

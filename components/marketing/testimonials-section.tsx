@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { useTranslations } from 'next-intl';
 import { Star, Quote } from 'lucide-react';
 import type { SiteTestimonial } from '@/lib/dal/site-cms';
 
@@ -23,11 +24,11 @@ const RING_TONES = [
 ];
 
 export function TestimonialsSection({ testimonials }: { testimonials: SiteTestimonial[] }) {
+  const tx = useTranslations('marketing.testimonials');
   if (testimonials.length === 0) return null;
 
   return (
     <section className="py-24 relative overflow-hidden">
-      {/* Decorative background */}
       <span className="blob bg-violet-300/30 w-96 h-96 -top-20 -start-20" />
       <span className="blob bg-cyan-300/30 w-80 h-80 bottom-0 -end-20" />
 
@@ -37,17 +38,17 @@ export function TestimonialsSection({ testimonials }: { testimonials: SiteTestim
           viewport={{ once: true }} transition={{ duration: 0.6 }}
           className="text-center max-w-2xl mx-auto mb-14"
         >
-          <span className="text-xs font-semibold text-secondary-600 tracking-wider uppercase">آراء المستخدمين</span>
+          <span className="text-xs font-semibold text-secondary-600 tracking-wider uppercase">{tx('eyebrow')}</span>
           <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-primary-900">
-            مدرسون يثقون بـ <span className="text-gradient-cool">أستاذنا</span>
+            {tx('title_prefix')} <span className="text-gradient-cool">{tx('title_brand')}</span>
           </h2>
-          <p className="mt-3 text-primary-700/80">قصص حقيقية من مدرسين نقلوا أعمالهم للأونلاين.</p>
+          <p className="mt-3 text-primary-700/80">{tx('subtitle')}</p>
         </motion.div>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {testimonials.slice(0, 6).map((t, i) => (
+          {testimonials.slice(0, 6).map((item, i) => (
             <motion.div
-              key={t.id}
+              key={item.id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
@@ -55,42 +56,37 @@ export function TestimonialsSection({ testimonials }: { testimonials: SiteTestim
               whileHover={{ y: -6 }}
               className="group relative"
             >
-              {/* Soft tint background */}
               <div className={`absolute inset-0 rounded-3xl bg-gradient-to-br ${BG_TONES[i % BG_TONES.length]} backdrop-blur-sm`} />
 
               <div className="relative h-full p-7 rounded-3xl border border-white/60 backdrop-blur-md bg-white/40 shadow-soft transition group-hover:shadow-large">
-                {/* Decorative quote mark */}
                 <Quote className="absolute top-5 end-5 w-8 h-8 text-primary-200 opacity-60" />
 
-                {/* Stars */}
                 <div className="flex items-center gap-1 text-secondary-500 mb-4">
-                  {Array.from({ length: t.rating }).map((_, n) => (
+                  {Array.from({ length: item.rating }).map((_, n) => (
                     <Star key={n} className="w-4 h-4 fill-current" />
                   ))}
                 </div>
 
-                {/* Body */}
                 <p className="text-primary-900 leading-relaxed text-[15px] min-h-24">
-                  "{t.body}"
+                  &ldquo;{item.body}&rdquo;
                 </p>
 
-                {/* Author */}
                 <div className="mt-6 flex items-center gap-3 pt-5 border-t border-white/60">
-                  {t.avatar_url ? (
+                  {item.avatar_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={t.avatar_url}
-                      alt={t.name}
+                      src={item.avatar_url}
+                      alt={item.name}
                       className={`w-12 h-12 rounded-full object-cover ring-2 ${RING_TONES[i % RING_TONES.length]} ring-offset-2 ring-offset-white/40`}
                     />
                   ) : (
                     <div className="w-12 h-12 rounded-full [background-image:var(--gradient-aurora)] text-white font-bold grid place-items-center text-lg">
-                      {t.name.trim()[0]}
+                      {item.name.trim()[0]}
                     </div>
                   )}
                   <div>
-                    <div className="font-semibold text-primary-900 text-sm">{t.name}</div>
-                    {t.role && <div className="text-xs text-primary-600">{t.role}</div>}
+                    <div className="font-semibold text-primary-900 text-sm">{item.name}</div>
+                    {item.role && <div className="text-xs text-primary-600">{item.role}</div>}
                   </div>
                 </div>
               </div>

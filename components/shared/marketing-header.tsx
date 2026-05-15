@@ -27,8 +27,8 @@ export async function MarketingHeader() {
         <nav className="hidden md:flex items-center gap-7 text-sm">
           <Link href="/" className="text-primary-800 hover:text-violet-600 transition-colors">{t('home')}</Link>
           <Link href="/pricing" className="text-primary-800 hover:text-violet-600 transition-colors">{t('pricing')}</Link>
-          <Link href="/#features" className="text-primary-800 hover:text-violet-600 transition-colors">المزايا</Link>
-          <Link href="/#faq" className="text-primary-800 hover:text-violet-600 transition-colors">الأسئلة</Link>
+          <Link href="/#features" className="text-primary-800 hover:text-violet-600 transition-colors">{t('features')}</Link>
+          <Link href="/#faq" className="text-primary-800 hover:text-violet-600 transition-colors">{t('faq')}</Link>
           {navPages.map(p => (
             <Link key={p.id} href={`/p/${p.slug}`} className="text-primary-800 hover:text-violet-600 transition-colors">
               {p.title}

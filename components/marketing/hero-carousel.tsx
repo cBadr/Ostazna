@@ -2,7 +2,8 @@
 
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, ArrowLeft, Sparkles, CheckCircle2 } from 'lucide-react';
+import { useTranslations, useLocale } from 'next-intl';
+import { ChevronLeft, ChevronRight, ArrowLeft, ArrowRight, Sparkles, CheckCircle2 } from 'lucide-react';
 import { GradientButton } from '@/components/ui/gradient-button';
 import { HeroIllustration } from './hero-illustration';
 import type { HeroSlide } from '@/lib/dal/site-cms';
@@ -17,6 +18,14 @@ export function HeroCarousel({
   autoplayMs = 5500,
   showIndicators = true,
 }: { slides: HeroSlide[]; autoplayMs?: number; showIndicators?: boolean }) {
+  const t = useTranslations('marketing.hero');
+  const tNav = useTranslations('nav');
+  const locale = useLocale();
+  const isAr = locale === 'ar';
+  const Forward = isAr ? ArrowLeft : ArrowRight;
+  // In RTL the visual "previous" sits to the right; ChevronRight points right.
+  const PrevIcon = isAr ? ChevronRight : ChevronLeft;
+  const NextIcon = isAr ? ChevronLeft : ChevronRight;
   const [idx, setIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -71,18 +80,18 @@ export function HeroCarousel({
                 {slides[idx].cta_label && slides[idx].cta_href && (
                   <GradientButton href={slides[idx].cta_href} variant="aurora" size="lg">
                     {slides[idx].cta_label}
-                    <ArrowLeft className="w-4 h-4" />
+                    <Forward className="w-4 h-4" />
                   </GradientButton>
                 )}
                 <GradientButton href="/pricing" variant="outline" size="lg">
-                  تعرّف على الأسعار
+                  {tNav('pricing')}
                 </GradientButton>
               </div>
 
               <div className="mt-7 flex items-center justify-center lg:justify-start gap-5 text-xs text-primary-600 flex-wrap">
-                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-accent-500" /> بدون بطاقة ائتمان</span>
-                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-accent-500" /> إعداد في 3 دقائق</span>
-                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-accent-500" /> دعم بالعربية</span>
+                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-accent-500" /> {t('trust_no_cc')}</span>
+                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-accent-500" /> {t('trust_quick')}</span>
+                <span className="flex items-center gap-1.5"><CheckCircle2 className="w-4 h-4 text-accent-500" /> {t('trust_support')}</span>
               </div>
             </div>
 
@@ -102,17 +111,17 @@ export function HeroCarousel({
         <>
           <button
             onClick={prev}
-            aria-label="السابق"
+            aria-label={t('prev')}
             className="hidden md:grid place-items-center absolute top-1/2 -translate-y-1/2 -start-2 w-10 h-10 rounded-full glass shadow-medium hover:scale-110 transition text-primary-700 z-10"
           >
-            <ChevronRight className="w-5 h-5" />
+            <PrevIcon className="w-5 h-5" />
           </button>
           <button
             onClick={next}
-            aria-label="التالي"
+            aria-label={t('next')}
             className="hidden md:grid place-items-center absolute top-1/2 -translate-y-1/2 -end-2 w-10 h-10 rounded-full glass shadow-medium hover:scale-110 transition text-primary-700 z-10"
           >
-            <ChevronLeft className="w-5 h-5" />
+            <NextIcon className="w-5 h-5" />
           </button>
 
           {showIndicators && (
@@ -121,7 +130,7 @@ export function HeroCarousel({
                 <button
                   key={s.id}
                   onClick={() => go(i)}
-                  aria-label={`الشريحة ${i + 1}`}
+                  aria-label={t('slide', { n: i + 1 })}
                   className={`h-1.5 rounded-full transition-all ${
                     i === idx
                       ? 'w-10 [background-image:var(--gradient-aurora)]'

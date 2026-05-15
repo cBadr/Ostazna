@@ -44,10 +44,10 @@
   --color-fg:        #0a2238;
   --color-fg-muted:  #5a6a7d;
 
-  /* Typography */
-  --font-sans-ar: "Noto Kufi Arabic", "Segoe UI", system-ui, sans-serif;
-  --font-sans-en: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-display-ar: "Noto Kufi Arabic", system-ui, sans-serif;
+  /* Typography — falls back to system fonts before next/font hydrates */
+  --font-sans-ar: var(--font-noto-kufi), "Noto Kufi Arabic", "Segoe UI", system-ui, sans-serif;
+  --font-sans-en: var(--font-jakarta), "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-display-ar: var(--font-noto-kufi), "Noto Kufi Arabic", system-ui, sans-serif;
 
   /* Radius scale */
   --radius-card:  1rem;
@@ -73,8 +73,13 @@
 
 :root { color-scheme: light; }
 
-html[lang="ar"] body { font-family: var(--font-sans-ar); }
-html[lang="en"] body { font-family: var(--font-sans-en); }
+html[lang="ar"] body, body.font-ar { font-family: var(--font-sans-ar); }
+html[lang="en"] body, body.font-en { font-family: var(--font-sans-en); }
+
+/* Numeric fields stay Western-Arabic in EN, Arabic-Indic only when explicitly opted-in */
+html[lang="en"] body { font-feature-settings: "tnum" 1; }
+html[dir="rtl"] body { letter-spacing: 0; }
+html[dir="ltr"] body { letter-spacing: -0.01em; }
 
 body {
   background: var(--color-bg);
