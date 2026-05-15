@@ -1,0 +1,114 @@
+{
+  "brand": {
+    "name": "Ostazna",
+    "tagline": "Tutor Business Platform",
+    "domain": "ostazna.com"
+  },
+  "nav": {
+    "home": "Home",
+    "pricing": "Pricing",
+    "login": "Sign In",
+    "register": "Create Account",
+    "dashboard": "Dashboard",
+    "students": "Students",
+    "groups": "Groups",
+    "schedule": "Schedule",
+    "attendance": "Attendance",
+    "finance": "Finance",
+    "payments": "Payments",
+    "notifications": "Notifications",
+    "settings": "Settings",
+    "logout": "Sign Out"
+  },
+  "marketing": {
+    "hero": {
+      "title": "Move your tutoring business to the cloud",
+      "subtitle": "An all-in-one platform for students, scheduling, attendance and finance — built for the Egyptian private tutor.",
+      "cta_primary": "Start free",
+      "cta_secondary": "See pricing"
+    },
+    "features": {
+      "students": { "title": "Student management", "body": "Full profile per student, groups, custom fields, safe archiving." },
+      "schedule": { "title": "Smart schedule", "body": "Recurring and one-off sessions with automated reminders." },
+      "finance": { "title": "Finance", "body": "Track payments, late-payer alerts, monthly reports." },
+      "site": { "title": "Your own site", "body": "Auto subdomain + CMS so you look professional." }
+    },
+    "cta_footer": "Ready to take your business online?"
+  },
+  "pricing": {
+    "title": "Simple plans, no surprises",
+    "subtitle": "Start free, upgrade as your roster grows.",
+    "per_month": "/mo",
+    "egp": "EGP",
+    "students_cap": "Up to {count} students",
+    "unlimited_students": "Unlimited students",
+    "cta": "Choose plan",
+    "tiers": {
+      "free": { "name": "Free", "desc": "Try with zero risk." },
+      "basic": { "name": "Basic", "desc": "For tutors with a moderate roster." },
+      "pro": { "name": "Pro", "desc": "For full-time tutors with add-ons included." },
+      "premium": { "name": "Premium", "desc": "Everything, no limits." }
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "with_google": "Continue with Google",
+      "no_account": "No account?",
+      "register_link": "Create one",
+      "forgot": "Forgot password?"
+    },
+    "register": {
+      "title": "Create your account",
+      "name": "Full name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create account",
+      "have_account": "Already have an account?",
+      "login_link": "Sign in"
+    },
+    "errors": {
+      "invalid_credentials": "Invalid email or password.",
+      "email_in_use": "This email is already in use.",
+      "weak_password": "Password is too weak (8 characters minimum).",
+      "generic": "Something went wrong, please try again."
+    }
+  },
+  "onboarding": {
+    "step_of": "Step {current} of {total}",
+    "next": "Next",
+    "back": "Back",
+    "finish": "Start using the platform",
+    "steps": {
+      "profile": { "title": "Your profile", "subtitle": "Tell us a bit about yourself." },
+      "year": { "title": "Academic year", "subtitle": "We'll set up the current year for you." },
+      "grades": { "title": "Grades you teach", "subtitle": "Select the levels you cover." },
+      "group": { "title": "First group", "subtitle": "Create one group to get going." },
+      "subdomain": { "title": "Your platform site", "subtitle": "Pick your subdomain." },
+      "done": { "title": "All set", "subtitle": "You're ready to go." }
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "cards": {
+      "active_students": "Active students",
+      "month_revenue": "Revenue this month",
+      "today_sessions": "Today's sessions",
+      "overdue": "Overdue payments",
+      "attendance_rate": "Attendance rate (week)"
+    }
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "search": "Search",
+    "loading": "Loading…",
+    "empty": "Nothing here yet."
+  }
+}
